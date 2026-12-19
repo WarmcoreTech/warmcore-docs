@@ -8,3 +8,11 @@ description: "S100 SDK의 오디오 및 텍스트 모델 프리뷰"
 프리뷰는 호환되는 배포 환경에서 `sdk.audio.publish_pcm()`, `flush()`, `adjust_volume()` 및 `subscribe_active()`를 제공합니다. 재생과 볼륨 작업은 로봇에 영향을 주므로 운영자 승인이 필요합니다. 프레임이 대기열에 들어가거나 활동 이벤트가 발생해도 실제 소리가 재생되었다는 증거는 아닙니다. 장치 오디오 형식, 제어권 조정 및 립싱크는 실제 장치 수락 검사 항목입니다.
 
 `xiaoling_s100.llm.OpenAICompatibleProvider`와 `TextConversation`는 별도의 텍스트 제공자 경로를 제공합니다. 애플리케이션 환경에서 승인된 엔드포인트 및 모델을 설정하고 자격 증명과 대화 데이터를 보호하세요. 워크스테이션의 텍스트 응답은 로봇 전달을 검증하지 않으며 마이크·음성·실시간 대화 파이프라인을 대체하지 않습니다.
+
+## 자체 음성 백엔드 연결 (기기 소프트웨어 V1.1.0)
+
+사용자 정의 ROS 2 백엔드는 자체 ASR, LLM, TTS 또는 실시간 음성 서비스에 연결할 수 있습니다. `audio/dialog_capture`를 구독하고 `lingze_msgs/msg/PcmAudioFrame`을 `audio/dialog_play`에 발행합니다. 기기의 재생 파이프라인은 설정에 따라 입 움직임과 Bluetooth 출력을 처리합니다.
+
+기본 캡처 형식은 16 kHz 모노, 부호 있는 16비트 리틀엔디언 PCM, 프레임당 20 ms입니다. 캡처 QoS는 best effort, volatile, 깊이 2입니다. 프레임 메타데이터를 읽고 필요하면 리샘플링하며 WAV 헤더 없는 PCM을 전송합니다. 재생은 reliable QoS를 사용합니다. 대기 중인 음성을 지우려면 `audio/dialog_flush`에 `true`를 발행합니다.
+
+`dialog/start_session`과 `dialog/stop_session`을 `std_srvs/srv/Trigger`로 구현하고 `dialog/status`에서 준비 상태를 확인합니다. 웹에서 선택하려면 대화 관리자에 패키지, 실행 파일, 시작 인수를 등록하고 선택한 백엔드만 실행되는지 확인합니다.
