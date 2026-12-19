@@ -8,3 +8,11 @@ description: "S100 SDK の音声・テキストモデルのプレビュー"
 プレビューは互換環境に対して `sdk.audio.publish_pcm()`、`flush()`、`adjust_volume()`、`subscribe_active()` を公開しています。再生と音量の操作はロボットに影響するため、運用担当者の承認が必要です。フレームのキュー投入やアクティビティイベントは、実際に音が出たことを証明しません。機器の音声形式、制御権の調停、リップシンクは実機受け入れ検証の対象です。
 
 `xiaoling_s100.llm.OpenAICompatibleProvider` と `TextConversation` は、独立したテキストプロバイダーの経路を提供します。承認されたエンドポイントとモデルをアプリケーション環境から設定し、資格情報や対話データを保護してください。ワークステーションで応答が得られても、ロボットへの配信やマイク・音声・リアルタイム対話パイプラインの置き換えを保証しません。
+
+## 独自の音声バックエンドを接続する（デバイスソフトウェア V1.1.0）
+
+独自の ROS 2 バックエンドから ASR、LLM、TTS、またはリアルタイム音声サービスを利用できます。`audio/dialog_capture` を購読し、`lingze_msgs/msg/PcmAudioFrame` を `audio/dialog_play` に送信します。デバイス側の再生処理は設定に応じて口の動きと Bluetooth 出力を扱います。
+
+既定の収録形式は 16 kHz、モノラル、符号付き 16 ビットのリトルエンディアン PCM、20 ms/フレームです。収録 QoS は best effort、volatile、深さ 2 です。メタデータを読み取り、必要に応じてリサンプリングし、WAV ヘッダーを含まない PCM を送信します。再生は reliable QoS を使います。再生待ちの音声を消去するには `audio/dialog_flush` に `true` を送信します。
+
+`dialog/start_session` と `dialog/stop_session` を `std_srvs/srv/Trigger` として実装し、`dialog/status` で準備完了を確認します。Web から選択するには、パッケージ、実行ファイル、起動引数を対話マネージャーに登録し、選択したバックエンドだけが動作していることを確認します。

@@ -8,3 +8,11 @@ description: "Xiaoling S100 SDK developer preview"
 The preview exposes `sdk.audio.publish_pcm()`, `flush()`, `adjust_volume()` and `subscribe_active()` for compatible deployments. Playback and volume operations affect the robot and require operator approval. A queued frame or activity event does not prove audible playback. Device format, arbitration and lip synchronization remain acceptance items.
 
 `xiaoling_s100.llm.OpenAICompatibleProvider` and `TextConversation` provide a separate text-provider path. Configure an approved endpoint and model through your application environment. Protect credentials and conversation data. A workstation text response does not verify robot delivery or replace the microphone, speech and real-time dialog pipeline.
+
+## Bring your own voice backend (device software V1.1.0)
+
+A custom ROS 2 backend can use its own ASR, LLM and TTS, or a real-time speech service. Subscribe to `audio/dialog_capture` and publish `lingze_msgs/msg/PcmAudioFrame` to `audio/dialog_play`. The device speaker pipeline handles playback and can drive lip motion and Bluetooth routing where configured.
+
+Capture defaults to 16 kHz mono, signed 16-bit little-endian PCM, 20 ms per frame, with best-effort, volatile QoS and depth 2. Read the frame metadata, resample for your backend as needed and send raw PCM without a WAV header. Playback uses reliable QoS. Publish `true` to `audio/dialog_flush` when stopping and clearing queued speech.
+
+Provide `dialog/start_session` and `dialog/stop_session` as `std_srvs/srv/Trigger`. Check `dialog/status` for readiness after requesting a start. If integrating with the device's backend selector, register the package, executable and launch parameters with the dialogue manager and verify that only the selected backend is running. Installed components and device feature authorization determine what can be selected in Web management.

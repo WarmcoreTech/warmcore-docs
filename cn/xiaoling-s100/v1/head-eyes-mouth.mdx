@@ -8,3 +8,15 @@ description: "S100 SDK 的控制器观察与实体动作限制"
 `sdk.head`、`sdk.eyes` 与 `sdk.mouth` 接口在有兼容端点时，可探索接口并进行部分订阅。`prepare_rpy()` 与 `prepare_position()` 使用调用者提供的边界值离线准备数据；这些边界值并非已验证的设备限制。
 
 实体动作已停用：各控制器的 `move()` 都会抛出 `MotionDisabled`。离线准备的数值不代表已获授权运行动作，也无法证明动作安全。硬件限制、控制权归属及受监督的验收都须另外确认。
+
+## 手机面部动作捕捉（设备软件 V1.1.0）
+
+支持此功能并安装 Live Link Face 桥接组件的设备，在 `head2_0` 和 `jijia` 模式下默认启动接收器。旧版独立的 `link_control` 模式已移除。
+
+1. 确认设备版本和运行模式，将手机和机器人连接到同一局域网。
+2. 在 Live Link Face 中将目标设置为机器人 IP，UDP 默认端口为 `11111`。如有改动，使用接收器的实际端口。
+3. 开始串流后逐项测试转头、抬头低头、张闭嘴、眼球水平与垂直转动，以及左右眼独立眨眼。可用动作取决于设备机构和标定。
+
+使用实际 ROS 域和命名空间查看 `live_link_face/head_pose`、`live_link_face/blendshapes` 和 `live_link_face/control_status`。颈部与嘴型命令分别走 `live_link_face/cmd_rpy` 和 `live_link_face/mouth_cmd`。眼球水平电机为 70/73，眼皮为 71/74，眼球垂直为 72/75。
+
+收到有效动捕指令时，驱动优先接受该来源。连续三秒无有效指令后，其他来源的新指令可以接手。超时不会触发自动回中或重放旧指令。头动眼不动时，检查表情系数、`enable_eyes`、`enable_eye_pitch` 和眼部标定。
