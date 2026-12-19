@@ -15,3 +15,11 @@ The merged private SDK reference is version `0.1.0a1`, a developer preview. It i
 | Hardware | Not verified; per-capability acceptance remains necessary. |
 
 This is not a public distribution announcement. Confirm access, disclosure and redistribution terms with Warmcore Tech.
+
+## Device software V1.1.0
+
+The December 4, 2026 device guide adds procedures for phone motion capture, ROS 2 runtime discovery, custom voice backends and Web management. The V1.0 handover already described neck commands and dialogue playback. V1.1.0 specifies the phone capture path, control handoff and shared microphone format in more detail.
+
+For Web setup, use the device IP on the local network. ROS 2 clients need the running ROS domain, device namespace and compatible `lingze_msgs`. The device records its active domain in `/lingze/runtime/ros_domain.json`. Camera enablement takes effect after a bringup restart. Selecting a different dialogue backend restarts the dialogue manager.
+
+V1.1.0 refers to the device software. The Python SDK referenced above remains a developer preview. Confirm the installed build, hardware and enabled features for your unit.

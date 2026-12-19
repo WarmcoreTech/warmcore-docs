@@ -8,3 +8,25 @@ description: "Xiaoling S100 SDK developer preview"
 The `sdk.head`, `sdk.eyes` and `sdk.mouth` interfaces offer discovery and selected subscriptions when compatible endpoints are present. `prepare_rpy()` and `prepare_position()` prepare data offline using caller-provided bounds; those bounds are not verified device limits.
 
 Physical motion is disabled: each controller's `move()` raises `MotionDisabled`. No prepared value should be interpreted as authorization or evidence of safe movement. Hardware limits, ownership and supervised acceptance must be established separately.
+
+## Phone-based facial motion capture (device software V1.1.0)
+
+On a compatible unit with the Live Link Face bridge installed, `head2_0` and `jijia` start the receiver by default. The former standalone `link_control` mode is removed.
+
+1. Confirm the unit runs V1.1.0 and one of the supported modes. Connect the phone and robot to the same local network.
+2. In Live Link Face, set the destination to the robot's IP address and UDP port `11111` by default. Use the receiver's configured port if it differs.
+3. Begin streaming and try one motion at a time. Check neck rotation and tilt, jaw opening, horizontal and vertical eye movement, and separate left and right blinks. Each motion requires the corresponding hardware and calibration.
+
+| Signal | ROS 2 topic | Type |
+| --- | --- | --- |
+| Head pose input | `live_link_face/head_pose` | `geometry_msgs/msg/PoseStamped` |
+| Facial coefficients | `live_link_face/blendshapes` | `std_msgs/msg/Float32MultiArray` |
+| Neck command | `live_link_face/cmd_rpy` | `geometry_msgs/msg/Vector3` |
+| Jaw command | `live_link_face/mouth_cmd` | `std_msgs/msg/Float32` |
+| Control status (JSON) | `live_link_face/control_status` | `std_msgs/msg/String` |
+
+Resolve these relative topics under the unit's namespace and use the unit's ROS domain. Neck motors are 60–62, jaw is 80, eye yaw is 70/73, eyelids are 71/74, and eye pitch is 72/75.
+
+While valid motion-capture commands arrive, the servo driver gives that source priority across all motors. After three seconds without a valid command, it accepts new commands from other sources. The timeout issues no automatic centering and replays no blocked commands.
+
+If nothing moves, verify the destination IP, port and receiver mode, then inspect the pose and control-status topics. If the head moves but the eyes stay still, check blendshape data, `enable_eyes`, `enable_eye_pitch` and eye calibration.

@@ -8,3 +8,11 @@ description: "S100 SDK 的音訊與文字模型預覽功能"
 預覽版在相容的部署環境提供 `sdk.audio.publish_pcm()`、`flush()`、`adjust_volume()` 及 `subscribe_active()`。播放與音量操作會影響機器人，須經操作人員核准。音訊影格已入佇列或出現活動事件，不代表實際有聲音輸出。裝置格式、控制仲裁與嘴型同步仍待驗收。
 
 `xiaoling_s100.llm.OpenAICompatibleProvider` 及 `TextConversation` 提供獨立的文字模型路徑。請透過應用程式環境設定核准的端點與模型，並保護憑證及對話資料。工作站取得文字回應，不代表已送達機器人，也不能取代麥克風、語音及即時對話管線。
+
+## 接入自有語音後端（裝置軟體 V1.1.0）
+
+自訂 ROS 2 後端可以接自己的 ASR、LLM、TTS 或即時語音服務。訂閱 `audio/dialog_capture`，將 `lingze_msgs/msg/PcmAudioFrame` 發布至 `audio/dialog_play`。裝置的播放管線依設定處理嘴型與藍牙輸出。
+
+採集預設 16 kHz、單聲道、16 位元有號小端序 PCM，每幀 20 ms。QoS 為 best effort、volatile、深度 2。讀取幀中繼資料並按需重取樣，傳送不含 WAV 標頭的原始 PCM。播放使用 reliable QoS。停止並清除待播語音時，向 `audio/dialog_flush` 發布 `true`。
+
+將 `dialog/start_session` 與 `dialog/stop_session` 實作為 `std_srvs/srv/Trigger` 服務。請求開始後，以 `dialog/status` 確認就緒。若要從 Web 選擇自訂後端，須向對話管理程序註冊套件、執行檔與啟動參數，並確認只運行選定的後端。
