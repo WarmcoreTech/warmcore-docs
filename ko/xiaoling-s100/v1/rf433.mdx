@@ -3,7 +3,7 @@ title: "RF433"
 description: "S100 RF433 수신기 및 상태 탐색"
 ---
 
-> **개발자 프리뷰 / 하드웨어 미검증:** S100의 ROS 통합 및 물리적 동작은 대상 장치에서 검증되지 않았습니다. 로컬 테스트나 프로필 이름만으로 하드웨어 호환성을 확인할 수 없습니다.
+> **검증 범위** · [S100 릴리스 상태](/ko/xiaoling-s100/v1/release-status)
 
 `sdk.rf433.discovery()`와 `status_discovery()`는 수신기 관련 엔드포인트를 조사합니다. `subscribe(callback)`와 `subscribe_status(callback, success_code=...)`는 관찰자를 등록하고 취소 함수를 반환합니다. 호환되는 벤더 메시지 타입 지원이 필요합니다.
 

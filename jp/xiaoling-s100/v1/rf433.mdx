@@ -3,7 +3,7 @@ title: "RF433"
 description: "S100 の RF433 受信機と状態を調査する"
 ---
 
-> **開発者向けプレビュー／ハードウェア未検証：** S100 の ROS 統合と実機動作は対象機器で検証されていません。ローカルテストやプロファイル名だけでは、ハードウェアの互換性を確認できません。
+> **検証範囲** · [S100 リリース状況](/jp/xiaoling-s100/v1/release-status)
 
 `sdk.rf433.discovery()` と `status_discovery()` は受信機関連のエンドポイントを調べます。`subscribe(callback)` と `subscribe_status(callback, success_code=...)` はオブザーバーを登録し、キャンセル関数を返します。利用には互換性のあるベンダーメッセージ型のサポートが必要です。
 

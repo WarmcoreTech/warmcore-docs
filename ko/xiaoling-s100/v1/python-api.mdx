@@ -3,7 +3,9 @@ title: "Python API 참조"
 description: "S100 클라이언트와 주요 API 메서드"
 ---
 
-> **개발자 프리뷰 / 하드웨어 미검증:** S100의 ROS 통합 및 물리적 동작은 대상 장치에서 검증되지 않았습니다. 로컬 테스트나 프로필 이름만으로 하드웨어 호환성을 확인할 수 없습니다.
+> **검증 범위** · [S100 릴리스 상태](/ko/xiaoling-s100/v1/release-status)
+
+S100 `0.1.0a1`의 `sdk.head.move()`, `sdk.eyes.move()`, `sdk.mouth.move()`는 `MotionDisabled`를 발생시킵니다. 기기 소프트웨어 V1.1.0 가이드는 호환 기기의 Live Link Face 및 자체 음성 연동을 설명합니다. 각 기능의 인수 검증 범위는 별도입니다.
 
 초기화되어 있고 호출자가 소유한 ROS 노드를 전달하여 `S100Client.from_ros(node, namespace="", profile=Profile.S100_BASE)`로 클라이언트를 생성합니다. 구독 사용 중에는 노드를 Spin 하고 노드를 제거하기 전에 클라이언트를 종료하세요.
 
