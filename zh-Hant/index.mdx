@@ -13,6 +13,12 @@ description: "小靈 X3 與 S100 機器人的 SDK 開發資源"
 
 以 RDK S100 與 ROS 2 Humble 為技術參考基準的獨立預覽版。套件名稱：`xiaoling-s100-sdk`；匯入名稱：`xiaoling_s100`。請逐台確認實際主板，再閱讀 [S100 總覽](/zh-Hant/xiaoling-s100/v1/overview)。
 
-> **開發者預覽版／硬體尚未驗證：** 兩套 SDK 都具有離線測試證據，但目標機器人執行環境與硬體驗收仍未完成。
+## 驗證範圍
+
+X3 `0.6.0a1` 以 RDK X3 Head 2.0 V1.0.2 為目標。Python 3.8、3.10、3.12 的 CI 已通過單元測試、本機 WebSocket 與 HTTP 回環測試、打包及 wheel 安裝。ROS 2 Humble 容器已通過 SDK 匯入與唯讀 ROS 圖譜檢查，測試時未連接實機。請確認交付機器的 ROS 2 發行版。 [X3 發布說明](/zh-Hant/xiaoling-x3/v1/release-notes)
+
+S100 `0.1.0a1` 以 RDK S100／ROS 2 Humble 為技術基準。Windows 與 Ubuntu 22.04 的 Python 3.10 CI 已通過單元測試、本機 HTTP 與 WebSocket 回環測試，以及 wheel 和原始碼套件安裝。測試涵蓋部分介面探索、事件、PCM 音訊幀與對話流程。目標裝置上的 Humble 運行仍待確認。 [S100 發布狀態](/zh-Hant/xiaoling-s100/v1/release-status)
+
+仍需工程團隊按交付主板、韌體和選配確認實機驗收紀錄，包含外部 AI、麥克風收音、實際播放與嘴型同步、相機追蹤，以及實體 ROS 2 控制。兩套 Python SDK 目前都是 Alpha 預覽版。
 
 網址中的 `v1` 代表文件版本代別，不表示 SDK 已推出穩定版 1.0。

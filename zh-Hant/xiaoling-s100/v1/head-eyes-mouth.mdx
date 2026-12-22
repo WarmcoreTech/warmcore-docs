@@ -3,7 +3,9 @@ title: "頭部、眼球與嘴部"
 description: "S100 SDK 的控制器觀察與實體動作限制"
 ---
 
-> **開發者預覽版／硬體尚未驗證：** S100 的 ROS 整合與實體行為尚未在目標裝置驗證。本機測試及產品設定檔標籤不能證明硬體相容性。
+> **驗證範圍** · [S100 發布狀態](/zh-Hant/xiaoling-s100/v1/release-status)
+
+S100 `0.1.0a1` 的 `sdk.head.move()`、`sdk.eyes.move()` 和 `sdk.mouth.move()` 會拋出 `MotionDisabled`。V1.1.0 裝置指南另有相容機型的 Live Link Face 與自有語音接入說明，這些裝置端功能須按各自的測試範圍驗收。
 
 `sdk.head`、`sdk.eyes` 與 `sdk.mouth` 介面在有相容端點時，可探索介面並進行部分訂閱。`prepare_rpy()` 與 `prepare_position()` 使用呼叫者提供的邊界值離線準備資料；這些邊界值並非已驗證的裝置限制。
 
