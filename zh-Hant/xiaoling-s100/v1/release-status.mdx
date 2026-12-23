@@ -5,11 +5,11 @@ description: "S100 SDK 開發者預覽版的測試證據"
 
 ## 驗證範圍
 
-S100 `0.1.0a1` 以 RDK S100／ROS 2 Humble 為技術基準。Windows 與 Ubuntu 22.04 的 Python 3.10 CI 已通過單元測試、本機 HTTP 與 WebSocket 回環測試，以及 wheel 和原始碼套件安裝。測試涵蓋部分介面探索、事件、PCM 音訊幀與對話流程。目標裝置上的 Humble 運行仍待確認。
+S100 `0.1.0a1` 以 RDK S100／ROS 2 Humble 為技術基準。Windows 與 Ubuntu 22.04 的 Python 3.10 CI 已通過單元測試、本機 HTTP 與 WebSocket 回環測試，以及 wheel 和原始碼套件安裝。測試涵蓋部分介面探索、事件、PCM 音訊幀與對話流程。
 
-S100 `0.1.0a1` 的 `sdk.head.move()`、`sdk.eyes.move()` 和 `sdk.mouth.move()` 會拋出 `MotionDisabled`。V1.1.0 裝置指南另有相容機型的 Live Link Face 與自有語音接入說明，這些裝置端功能須按各自的測試範圍驗收。
+S100 `0.1.0a1` 的 `sdk.head.move()`、`sdk.eyes.move()` 和 `sdk.mouth.move()` 會拋出 `MotionDisabled`。V1.1.0 裝置指南另有相容機型的 Live Link Face 與自有語音接入說明，
 
-仍需工程團隊按交付主板、韌體和選配確認實機驗收紀錄，包含外部 AI、麥克風收音、實際播放與嘴型同步、相機追蹤，以及實體 ROS 2 控制。兩套 Python SDK 目前都是 Alpha 預覽版。
+功能依主板、裝置軟體和已安裝的選配而定。兩套 Python SDK 目前為 Alpha 預覽版。
 
 ## 裝置軟體 V1.1.0
 

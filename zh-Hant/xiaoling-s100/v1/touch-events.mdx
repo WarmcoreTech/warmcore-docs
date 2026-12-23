@@ -7,4 +7,4 @@ description: "訂閱 S100 觸摸串流與離線臉部觸摸 Token"
 
 `sdk.touch.subscribe(callback, areas=..., deduplicate_seconds=...)` 會監聽相容的觸摸串流並正規化事件；`areas` 是應用程式提供的對應表。未知代碼不會自動對應位置。結束後請呼叫回傳的取消訂閱函式。
 
-`FaceTouchAdapter` 只會離線正規化已提供的 Token。在已檢查的基準中，尚未確認公開的即時臉部觸摸事件 Publisher。離線適配器並非硬體連線，也不能驗證觸摸區域。
+`FaceTouchAdapter` 只會離線正規化已提供的 Token。即時臉部觸摸事件請參照所用裝置軟體的介面。離線適配器並非硬體連線，也不能驗證觸摸區域。

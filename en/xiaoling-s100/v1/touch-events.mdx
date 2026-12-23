@@ -7,4 +7,4 @@ description: "Xiaoling S100 SDK developer preview"
 
 `sdk.touch.subscribe(callback, areas=..., deduplicate_seconds=...)` observes a compatible touch stream and normalizes events; `areas` is an application-provided mapping. Unknown codes remain unmapped. Cancel the returned subscription when finished.
 
-`FaceTouchAdapter` normalizes provided tokens offline. The inspected baseline did not establish a public live facial-touch event publisher. The offline adapter is not a hardware connection and does not validate touch locations.
+`FaceTouchAdapter` normalizes provided tokens offline. For live facial-touch events, follow the interface documented for your device software. The offline adapter is not a hardware connection and does not validate touch locations.

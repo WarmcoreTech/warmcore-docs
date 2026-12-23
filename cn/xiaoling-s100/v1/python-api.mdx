@@ -5,7 +5,7 @@ description: "S100 客户端及选定 API 方法"
 
 > **验证范围** · [S100 发布状态](/cn/xiaoling-s100/v1/release-status)
 
-S100 `0.1.0a1` 的 `sdk.head.move()`、`sdk.eyes.move()` 和 `sdk.mouth.move()` 会抛出 `MotionDisabled`。V1.1.0 设备指南介绍兼容机型的 Live Link Face 和自定义语音接入。这些设备端功能有各自的验收范围。
+S100 `0.1.0a1` 的 `sdk.head.move()`、`sdk.eyes.move()` 和 `sdk.mouth.move()` 会抛出 `MotionDisabled`。V1.1.0 设备指南介绍兼容机型的 Live Link Face 和自定义语音接入。
 
 使用已初始化且由调用者拥有的 ROS Node，通过 `S100Client.from_ros(node, namespace="", profile=Profile.S100_BASE)` 创建客户端。订阅期间须持续 Spin，并在销毁 Node 前关闭客户端。
 

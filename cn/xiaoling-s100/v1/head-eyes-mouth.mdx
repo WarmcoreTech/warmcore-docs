@@ -5,7 +5,7 @@ description: "S100 SDK 的控制器观察与实体动作限制"
 
 > **验证范围** · [S100 发布状态](/cn/xiaoling-s100/v1/release-status)
 
-S100 `0.1.0a1` 的 `sdk.head.move()`、`sdk.eyes.move()` 和 `sdk.mouth.move()` 会抛出 `MotionDisabled`。V1.1.0 设备指南介绍兼容机型的 Live Link Face 和自定义语音接入。这些设备端功能有各自的验收范围。
+S100 `0.1.0a1` 的 `sdk.head.move()`、`sdk.eyes.move()` 和 `sdk.mouth.move()` 会抛出 `MotionDisabled`。V1.1.0 设备指南介绍兼容机型的 Live Link Face 和自定义语音接入。
 
 `sdk.head`、`sdk.eyes` 与 `sdk.mouth` 接口在有兼容端点时，可探索接口并进行部分订阅。`prepare_rpy()` 与 `prepare_position()` 使用调用者提供的边界值离线准备数据；这些边界值并非已验证的设备限制。
 
