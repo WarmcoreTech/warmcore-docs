@@ -5,7 +5,7 @@ description: "S100 クライアントと主要な API メソッド"
 
 > **検証範囲** · [S100 リリース状況](/jp/xiaoling-s100/v1/release-status)
 
-S100 `0.1.0a1` の `sdk.head.move()`、`sdk.eyes.move()`、`sdk.mouth.move()` は `MotionDisabled` を発生させます。デバイスソフトウェア V1.1.0 ガイドには、対応機種の Live Link Face と独自音声連携の手順があります。各機能は個別の受け入れ確認が必要です。
+S100 `0.1.0a1` の `sdk.head.move()`、`sdk.eyes.move()`、`sdk.mouth.move()` は `MotionDisabled` を発生させます。デバイスソフトウェア V1.1.0 ガイドには、対応機種の Live Link Face と独自音声連携の手順があります。利用できる機能は、機種とデバイスソフトウェアの構成によって異なります。
 
 初期化済みで呼び出し元が所有する ROS ノードを渡し、`S100Client.from_ros(node, namespace="", profile=Profile.S100_BASE)` でクライアントを作成します。サブスクリプションの利用中はノードを Spin し、ノードを破棄する前にクライアントを閉じてください。
 

@@ -5,9 +5,9 @@ description: "S100 プレビューのテスト記録と制約"
 
 ## 検証範囲
 
-S100 `0.1.0a1` の技術基準は RDK S100 と ROS 2 Humble です。Windows と Ubuntu 22.04 の Python 3.10 CI で単体テスト、ローカル HTTP・WebSocket ループバック、wheel とソース配布物のインストールに成功しました。テストは一部の探索、イベント、PCM フレーム、対話処理を含みます。対象機器での Humble の実行は確認待ちです。
+S100 `0.1.0a1` の技術基準は RDK S100 と ROS 2 Humble です。Windows と Ubuntu 22.04 の Python 3.10 CI で単体テスト、ローカル HTTP・WebSocket ループバック、wheel とソース配布物のインストールに成功しました。テストは一部の探索、イベント、PCM フレーム、対話処理を含みます。
 
-S100 `0.1.0a1` の `sdk.head.move()`、`sdk.eyes.move()`、`sdk.mouth.move()` は `MotionDisabled` を発生させます。デバイスソフトウェア V1.1.0 ガイドには、対応機種の Live Link Face と独自音声連携の手順があります。各機能は個別の受け入れ確認が必要です。
+S100 `0.1.0a1` の `sdk.head.move()`、`sdk.eyes.move()`、`sdk.mouth.move()` は `MotionDisabled` を発生させます。デバイスソフトウェア V1.1.0 ガイドには、対応機種の Live Link Face と独自音声連携の手順があります。利用できる機能は、機種とデバイスソフトウェアの構成によって異なります。
 
 利用できる機能は、搭載ボード、デバイスソフトウェア、オプションによって異なります。両 Python SDK はアルファ版です。
 
